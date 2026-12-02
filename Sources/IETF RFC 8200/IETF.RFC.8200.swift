@@ -35,7 +35,7 @@ public import IETF_RFC
 ///
 /// ```swift
 /// // Create an IPv6 header
-/// let header = try RFC_8200.Header(
+/// let header = try IETF_RFC_8200.Header(
 ///     trafficClass: .default,
 ///     flowLabel: .zero,
 ///     payloadLength: 100,
@@ -47,7 +47,7 @@ public import IETF_RFC
 ///
 /// // Serialize to bytes
 /// var buffer: [UInt8] = []
-/// RFC_8200.Header.serialize(header, into: &buffer)
+/// IETF_RFC_8200.Header.serialize(header, into: &buffer)
 /// // buffer.count == 40
 /// ```
 ///

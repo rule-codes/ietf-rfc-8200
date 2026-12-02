@@ -1,5 +1,5 @@
 import Testing
-@testable import RFC_8200
+@testable import IETF_RFC_8200
 
 enum `IETF.RFC.8200 Tests` {}
 
