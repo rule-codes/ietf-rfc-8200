@@ -22,10 +22,13 @@ extension IETF.RFC.`8200`.Header.Error: CustomStringConvertible {
         switch self {
         case .invalidLength(let length):
             return "IPv6 header requires at least 40 bytes, got \(length)"
+
         case .invalidVersion(let version):
             return "Invalid IP version \(version), expected 6"
+
         case .invalidSourceAddress(let error):
             return "Invalid source address: \(error)"
+
         case .invalidDestinationAddress(let error):
             return "Invalid destination address: \(error)"
         }
