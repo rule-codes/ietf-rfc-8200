@@ -33,7 +33,7 @@ extension IETF.RFC.`8200`.Extension.Fragment: Binary.Serializable {
         _ fragment: Self,
         into buffer: inout Buffer
     ) where Buffer.Element == Byte {
-        buffer.append(Byte(fragment.nextHeader.rawValue))
+        buffer.append(IETF.RFC.`8200`.NextHeader.octet(fragment.nextHeader))
 
         buffer.append(Byte(0))
 

@@ -1,3 +1,5 @@
+import Byte
+
 extension IETF.RFC.`8200` {
     /// Next Header field values
     ///
@@ -121,5 +123,12 @@ extension IETF.RFC.`8200`.NextHeader: CustomStringConvertible {
         case 140: return "Shim6"
         default: return "Protocol(\(rawValue))"
         }
+    }
+}
+
+extension IETF.RFC.`8200`.NextHeader {
+    /// The field as its one octet on the wire
+    static func octet(_ nextHeader: Self) -> Byte {
+        Byte(nextHeader.rawValue)
     }
 }

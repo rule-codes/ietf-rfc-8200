@@ -94,19 +94,19 @@ extension IETF.RFC.`8200`.Header: Binary.Serializable {
         buffer.reserveCapacity(buffer.count + 40)
 
         let version: UInt8 = 6
-        let tc = header.trafficClass.rawValue
-        let fl = header.flowLabel.rawValue
+        let tc = IETF.RFC.`8200`.TrafficClass.nibbles(header.trafficClass)
+        let fl = IETF.RFC.`8200`.FlowLabel.octets(header.flowLabel)
 
-        buffer.append(Byte((version << 4) | (tc >> 4)))
+        buffer.append(Byte((version << 4) | tc.high))
 
-        buffer.append(Byte(((tc & 0x0F) << 4) | UInt8((fl >> 16) & 0x0F)))
+        buffer.append(Byte((tc.low << 4) | fl.0))
 
-        buffer.append(Byte(UInt8((fl >> 8) & 0xFF)))
-        buffer.append(Byte(UInt8(fl & 0xFF)))
+        buffer.append(Byte(fl.1))
+        buffer.append(Byte(fl.2))
 
         buffer.append(contentsOf: header.payloadLength.bytes(endianness: .big))
 
-        buffer.append(Byte(header.nextHeader.rawValue))
+        buffer.append(IETF.RFC.`8200`.NextHeader.octet(header.nextHeader))
 
         buffer.append(Byte(header.hopLimit))
 

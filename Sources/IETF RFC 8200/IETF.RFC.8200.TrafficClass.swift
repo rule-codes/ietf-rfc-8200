@@ -88,3 +88,11 @@ extension IETF.RFC.`8200`.TrafficClass {
     /// Congestion Experienced
     public static let ce: UInt8 = 3
 }
+
+extension IETF.RFC.`8200`.TrafficClass {
+    /// The high and low four bits of the field, as the IPv6 header splits
+    /// them across its first two octets (RFC 8200, Section 3)
+    static func nibbles(_ trafficClass: Self) -> (high: UInt8, low: UInt8) {
+        (trafficClass.rawValue >> 4, trafficClass.rawValue & 0x0F)
+    }
+}

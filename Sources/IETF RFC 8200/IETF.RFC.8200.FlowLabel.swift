@@ -39,3 +39,15 @@ extension IETF.RFC.`8200`.FlowLabel {
         lhs.rawValue < rhs.rawValue
     }
 }
+
+extension IETF.RFC.`8200`.FlowLabel {
+    /// The 20 bits of the field as three octets, most significant first;
+    /// the first holds only the four highest bits (RFC 8200, Section 3)
+    static func octets(_ flowLabel: Self) -> (UInt8, UInt8, UInt8) {
+        (
+            UInt8((flowLabel.rawValue >> 16) & 0x0F),
+            UInt8((flowLabel.rawValue >> 8) & 0xFF),
+            UInt8(flowLabel.rawValue & 0xFF)
+        )
+    }
+}
