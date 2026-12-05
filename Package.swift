@@ -28,8 +28,8 @@ let package = Package(
             name: "IETF RFC 8200",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
-                .product(name: "RFC 4291", package: "ietf-rfc-4291"),
-                .product(name: "RFC 5952", package: "ietf-rfc-5952"),
+                .product(name: "IETF RFC 4291", package: "ietf-rfc-4291"),
+                .product(name: "IETF RFC 5952", package: "ietf-rfc-5952"),
                 .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Binary", package: "binary"),

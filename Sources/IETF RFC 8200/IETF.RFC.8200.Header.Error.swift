@@ -1,4 +1,4 @@
-public import RFC_4291
+public import IETF_RFC_4291
 
 extension IETF.RFC.`8200`.Header {
     /// Errors that can occur when parsing IPv6 headers
