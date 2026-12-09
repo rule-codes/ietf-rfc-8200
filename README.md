@@ -1,6 +1,6 @@
 # ietf-rfc-8200
 
-Use this package when you need to read or write the fixed 40-byte header of an IPv6 packet, or write a Fragment extension header. Start from `IETF.RFC.`8200`.Header`. For IPv4 packets, use swift-rfc-791. For the IPv6 address type itself, use swift-rfc-4291.
+Use this package when you need to read or write the fixed 40-byte header of an IPv6 packet, or write a Fragment extension header. Start from `IETF.RFC.`8200`.Header`. For IPv4 packets, use ietf-rfc-791. For the IPv6 address type itself, use ietf-rfc-4291.
 
 ## Laws
 
