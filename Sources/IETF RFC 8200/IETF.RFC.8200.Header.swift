@@ -3,68 +3,21 @@ public import Byte
 public import IETF_RFC_4291
 
 extension IETF.RFC.`8200` {
-    /// IPv6 Header (40 bytes)
-    ///
-    /// The fixed-length 40-byte header as defined in RFC 8200 Section 3.
-    ///
-    /// ## Wire Format
-    ///
-    /// ```
-    ///  0                   1                   2                   3
-    ///  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
-    /// +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    /// |Version| Traffic Class |           Flow Label                  |
-    /// +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    /// |         Payload Length        |  Next Header  |   Hop Limit   |
-    /// +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    /// |                                                               |
-    /// +                                                               +
-    /// |                         Source Address                        |
-    /// +                          (128 bits)                           +
-    /// |                                                               |
-    /// +                                                               +
-    /// |                                                               |
-    /// +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    /// |                                                               |
-    /// +                                                               +
-    /// |                      Destination Address                      |
-    /// +                          (128 bits)                           +
-    /// |                                                               |
-    /// +                                                               +
-    /// |                                                               |
-    /// +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    /// ```
-    public struct Header: Sendable, Hashable {
-        /// Traffic Class (8 bits)
+    @frozen public struct Header: Sendable, Hashable {
         public let trafficClass: TrafficClass
 
-        /// Flow Label (20 bits)
         public let flowLabel: FlowLabel
 
-        /// Payload Length (16 bits)
-        ///
-        /// Length of the payload in octets, including extension headers.
-        /// Maximum value is 65535.
         public let payloadLength: UInt16
 
-        /// Next Header (8 bits)
-        ///
-        /// Identifies the type of header immediately following.
         public let nextHeader: NextHeader
 
-        /// Hop Limit (8 bits)
-        ///
-        /// Decremented by 1 by each forwarding node.
-        /// Packet is discarded when limit reaches 0.
         public let hopLimit: UInt8
 
-        /// Source Address (128 bits)
         public let source: IETF.RFC.`4291`.IPv6.Address
 
-        /// Destination Address (128 bits)
         public let destination: IETF.RFC.`4291`.IPv6.Address
 
-        /// Creates an IPv6 header
         public init(
             trafficClass: TrafficClass = .default,
             flowLabel: FlowLabel = .zero,
@@ -86,7 +39,6 @@ extension IETF.RFC.`8200` {
 }
 
 extension IETF.RFC.`8200`.Header: Binary.Serializable {
-    /// Serializes the IPv6 header to wire format (40 bytes)
     public static func serialize<Buffer: RangeReplaceableCollection>(
         _ header: Self,
         into buffer: inout Buffer
@@ -115,10 +67,6 @@ extension IETF.RFC.`8200`.Header: Binary.Serializable {
         IETF.RFC.`4291`.IPv6.Address.serialize(header.destination, into: &buffer)
     }
 
-    /// Parses an IPv6 header from wire format bytes
-    ///
-    /// - Parameter bytes: At least 40 bytes
-    /// - Throws: `Error` if bytes are malformed
     public init<Bytes: Swift::Collection>(binary bytes: Bytes) throws(Error)
     where Bytes.Element == Byte {
         guard bytes.count >= 40 else {

@@ -212,7 +212,7 @@ extension `IETF.RFC.8200 Tests`.`RFC 8200 IPv6 Packet Tests` {
         @Test
         func `Reject wrong version`() {
             var buffer: [Byte] = Array(repeating: Byte(0), count: 40)
-            buffer[0] = Byte(0x40)  // Version 4 instead of 6
+            buffer[0] = Byte(0x40)
 
             #expect(throws: IETF.RFC.`8200`.Header.Error.self) {
                 try IETF.RFC.`8200`.Header(binary: buffer)

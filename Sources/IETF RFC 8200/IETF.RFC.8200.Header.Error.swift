@@ -1,18 +1,13 @@
 public import IETF_RFC_4291
 
 extension IETF.RFC.`8200`.Header {
-    /// Errors that can occur when parsing IPv6 headers
-    public enum Error: Swift.Error, Sendable, Equatable {
-        /// The byte sequence is too short (need at least 40 bytes)
+    @frozen public enum Error: Swift.Error, Sendable, Equatable {
         case invalidLength(_ length: Int)
 
-        /// The version field is not 6
         case invalidVersion(_ version: UInt8)
 
-        /// The source address could not be parsed
         case invalidSourceAddress(_ underlying: IETF.RFC.`4291`.IPv6.Address.Error)
 
-        /// The destination address could not be parsed
         case invalidDestinationAddress(_ underlying: IETF.RFC.`4291`.IPv6.Address.Error)
     }
 }
