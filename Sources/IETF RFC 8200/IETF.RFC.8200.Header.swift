@@ -56,7 +56,8 @@ extension IETF.RFC.`8200`.Header: Binary.Serializable {
         buffer.append(Byte(fl.1))
         buffer.append(Byte(fl.2))
 
-        buffer.append(contentsOf: header.payloadLength.bytes(endianness: .big))
+        buffer.append(Byte(UInt8(truncatingIfNeeded: header.payloadLength >> 8)))
+        buffer.append(Byte(UInt8(truncatingIfNeeded: header.payloadLength)))
 
         buffer.append(IETF.RFC.`8200`.NextHeader.octet(header.nextHeader))
 

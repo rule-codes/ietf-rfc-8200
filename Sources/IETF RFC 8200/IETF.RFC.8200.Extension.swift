@@ -24,8 +24,13 @@ extension IETF.RFC.`8200`.Extension.Fragment: Binary.Serializable {
         if fragment.moreFragments {
             offsetFlags |= 0x0001
         }
-        buffer.append(contentsOf: offsetFlags.bytes(endianness: .big))
+        buffer.append(Byte(UInt8(truncatingIfNeeded: offsetFlags >> 8)))
+        buffer.append(Byte(UInt8(truncatingIfNeeded: offsetFlags)))
 
-        buffer.append(contentsOf: fragment.identification.bytes(endianness: .big))
+        let identification = fragment.identification
+        buffer.append(Byte(UInt8(truncatingIfNeeded: identification >> 24)))
+        buffer.append(Byte(UInt8(truncatingIfNeeded: identification >> 16)))
+        buffer.append(Byte(UInt8(truncatingIfNeeded: identification >> 8)))
+        buffer.append(Byte(UInt8(truncatingIfNeeded: identification)))
     }
 }
