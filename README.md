@@ -1,10 +1,38 @@
 # ietf-rfc-8200
 
-Use this package when you need to read or write the fixed 40-byte header of an IPv6 packet, or write a Fragment extension header. Start from `IETF.RFC.`8200`.Header`. For IPv4 packets, use ietf-rfc-791. For the IPv6 address type itself, use ietf-rfc-4291.
+Use this package when you need to read or write the fixed 40-byte header of an IPv6 packet, or write a Fragment extension header.
 
-## Laws
+Class: standard.
 
-- Decoding a header needs at least 40 bytes and a version field of 6. Anything else is refused.
-- Decoding reads only the first 40 bytes. The bytes after them, such as extension headers and payload, are left alone and are not checked against the payload length.
-- Fields wider than the wire format are cut to fit rather than refused. A flow label keeps its low 20 bits, so `0xFFFF_FFFF` becomes `0xFFFFF`. A fragment offset keeps its low 13 bits, a DSCP its low 6 bits and an ECN value its low 2 bits.
-- `IETF.RFC.`8200`.NextHeader.isUpperLayerProtocol` is true for every value that isn't a known extension header or No Next Header, including values with no assigned protocol.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/ietf-rfc-8200", branch: "main")`
+- `.product(name: "IETF RFC 8200", package: "ietf-rfc-8200")`
+
+## Products
+
+- `IETF RFC 8200` (library)
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### IETF_RFC_8200
+
+- `IETF.RFC.8200` (enum)
+- `IETF.RFC.8200.Extension` (enum)
+- `IETF.RFC.8200.Extension.Fragment` (struct)
+- `IETF.RFC.8200.Extension.Header` (struct)
+- `IETF.RFC.8200.FlowLabel` (struct)
+- `IETF.RFC.8200.Header` (struct)
+- `IETF.RFC.8200.Header.Error` (enum)
+- `IETF.RFC.8200.NextHeader` (struct)
+- `IETF.RFC.8200.TrafficClass` (struct)
