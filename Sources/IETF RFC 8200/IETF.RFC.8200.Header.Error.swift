@@ -1,7 +1,7 @@
 public import IETF_RFC_4291
 
 extension IETF.RFC.`8200`.Header {
-    @frozen public enum Error: Swift.Error, Sendable, Equatable {
+    @frozen public enum Error: Swift.Error, Equatable {
         case invalidLength(_ length: Int)
 
         case invalidVersion(_ version: UInt8)
@@ -29,3 +29,5 @@ extension IETF.RFC.`8200`.Header.Error: CustomStringConvertible {
         }
     }
 }
+
+extension IETF.RFC.`8200`.Header.Error: Swift.Hashable {}

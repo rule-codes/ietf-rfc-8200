@@ -1,5 +1,5 @@
 extension IETF.RFC.`8200` {
-    @frozen public struct FlowLabel: RawRepresentable, Sendable, Hashable, Codable, Comparable {
+    @frozen public struct FlowLabel: RawRepresentable, Hashable, Codable {
         public let rawValue: UInt32
 
         public init(rawValue: UInt32) {
@@ -16,10 +16,6 @@ extension IETF.RFC.`8200`.FlowLabel {
     public static let zero = Self(__unchecked: (), rawValue: 0)
 
     public static let max = Self(__unchecked: (), rawValue: 0xFFFFF)
-
-    public static func < (lhs: Self, rhs: Self) -> Bool {
-        lhs.rawValue < rhs.rawValue
-    }
 }
 
 extension IETF.RFC.`8200`.FlowLabel {

@@ -3,7 +3,7 @@ public import Byte
 public import IETF_RFC_4291
 
 extension IETF.RFC.`8200` {
-    @frozen public struct Header: Sendable, Hashable {
+    @frozen public struct Header: Hashable {
         public let trafficClass: TrafficClass
 
         public let flowLabel: FlowLabel

@@ -1,5 +1,5 @@
 extension IETF.RFC.`8200` {
-    @frozen public struct TrafficClass: RawRepresentable, Sendable, Hashable, Codable {
+    @frozen public struct TrafficClass: RawRepresentable, Hashable, Codable {
         public let rawValue: UInt8
 
         public init(rawValue: UInt8) {

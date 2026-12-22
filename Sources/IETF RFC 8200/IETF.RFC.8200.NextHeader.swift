@@ -1,7 +1,7 @@
 import Byte
 
 extension IETF.RFC.`8200` {
-    @frozen public struct NextHeader: RawRepresentable, Sendable, Hashable, Codable {
+    @frozen public struct NextHeader: RawRepresentable, Hashable, Codable {
         public let rawValue: UInt8
 
         public init(rawValue: UInt8) {
@@ -58,29 +58,6 @@ extension IETF.RFC.`8200`.NextHeader {
 
     public var isUpperLayerProtocol: Bool {
         !isExtensionHeader && rawValue != 59
-    }
-}
-
-extension IETF.RFC.`8200`.NextHeader: CustomStringConvertible {
-    public var description: String {
-        switch rawValue {
-        case 0: return "Hop-by-Hop Options"
-        case 6: return "TCP"
-        case 17: return "UDP"
-        case 43: return "Routing"
-        case 44: return "Fragment"
-        case 47: return "GRE"
-        case 50: return "ESP"
-        case 51: return "AH"
-        case 58: return "ICMPv6"
-        case 59: return "No Next Header"
-        case 60: return "Destination Options"
-        case 132: return "SCTP"
-        case 135: return "Mobility"
-        case 139: return "HIP"
-        case 140: return "Shim6"
-        default: return "Protocol(\(rawValue))"
-        }
     }
 }
 
