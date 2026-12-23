@@ -1,7 +1,7 @@
 import Byte
 
 extension IETF.RFC.`8200` {
-    @frozen public struct NextHeader: RawRepresentable, Hashable, Codable {
+    @frozen public struct NextHeader: RawRepresentable, Hashable {
         public let rawValue: UInt8
 
         public init(rawValue: UInt8) {

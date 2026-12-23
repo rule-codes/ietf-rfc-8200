@@ -1,5 +1,5 @@
 extension IETF.RFC.`8200` {
-    @frozen public struct FlowLabel: RawRepresentable, Hashable, Codable {
+    @frozen public struct FlowLabel: RawRepresentable, Hashable {
         public let rawValue: UInt32
 
         public init(rawValue: UInt32) {
