@@ -1,12 +1,14 @@
 public import Binary
 public import Byte
 public import IETF_RFC_4291
+import Product_Macro
 
 extension IETF.RFC.`8200` {
+    @Memberwise
     @frozen public struct Header: Hashable {
-        public let trafficClass: TrafficClass
+        @Default(TrafficClass.default) public let trafficClass: TrafficClass
 
-        public let flowLabel: FlowLabel
+        @Default(FlowLabel.zero) public let flowLabel: FlowLabel
 
         public let payloadLength: UInt16
 
@@ -17,24 +19,6 @@ extension IETF.RFC.`8200` {
         public let source: IETF.RFC.`4291`.IPv6.Address
 
         public let destination: IETF.RFC.`4291`.IPv6.Address
-
-        public init(
-            trafficClass: TrafficClass = .default,
-            flowLabel: FlowLabel = .zero,
-            payloadLength: UInt16,
-            nextHeader: NextHeader,
-            hopLimit: UInt8,
-            source: IETF.RFC.`4291`.IPv6.Address,
-            destination: IETF.RFC.`4291`.IPv6.Address
-        ) {
-            self.trafficClass = trafficClass
-            self.flowLabel = flowLabel
-            self.payloadLength = payloadLength
-            self.nextHeader = nextHeader
-            self.hopLimit = hopLimit
-            self.source = source
-            self.destination = destination
-        }
     }
 }
 
