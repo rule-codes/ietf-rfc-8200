@@ -2,7 +2,7 @@ public import Binary
 public import Byte
 
 extension IETF.RFC.`8200` {
-    @frozen public enum Extension {}
+    public enum Extension {}
 }
 
 extension IETF.RFC.`8200`.Extension {
